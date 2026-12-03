@@ -315,105 +315,20 @@
                 <span class="w-1 h-1 rounded-full bg-sage mt-[10px] flex-shrink-0" aria-hidden="true"></span>
                 <span>行程都很彈性，走累了隨時可以休息或提早下山~</span>
               </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1 h-1 rounded-full bg-sage mt-[10px] flex-shrink-0" aria-hidden="true"></span>
+                <span>車上想聊天、聽歌放空或閉眼補眠都完全 OK~</span>
+              </li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 車上模式點選 ＋ 一鍵複製回覆到 LINE -->
-    <section aria-label="週六車上模式與回覆" class="pt-9">
-      <div class="bg-card border border-hairline rounded-2xl px-5 py-6">
-        <div class="text-center">
-          <h2 class="font-serif text-[16px] font-medium text-ink tracking-[0.08em]">
-            週六車上模式
-          </h2>
-          <p class="text-[12.5px] text-mist font-light mt-1.5">
-            想放空閉眼休息也完全 OK
-          </p>
-        </div>
-
-        <!-- 三顆單選（可取消）極簡圓角標籤 -->
-        <div class="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="選擇車上模式">
-          <button
-            type="button"
-            data-mode="chat"
-            aria-pressed="false"
-            class="mode-pill px-3.5 py-2 rounded-full border border-hairline bg-paper text-[12.5px] text-ink/85 tracking-[0.04em] transition-all duration-200 hover:border-sage/60"
-          >
-            💬 隨意聊聊
-          </button>
-          <button
-            type="button"
-            data-mode="music"
-            aria-pressed="false"
-            class="mode-pill px-3.5 py-2 rounded-full border border-hairline bg-paper text-[12.5px] text-ink/85 tracking-[0.04em] transition-all duration-200 hover:border-sage/60"
-          >
-            🎵 聽歌放空
-          </button>
-          <button
-            type="button"
-            data-mode="nap"
-            aria-pressed="false"
-            class="mode-pill px-3.5 py-2 rounded-full border border-hairline bg-paper text-[12.5px] text-ink/85 tracking-[0.04em] transition-all duration-200 hover:border-sage/60"
-          >
-            😴 上車補眠也 OK
-          </button>
-        </div>
-
-        <!-- 即時回覆預覽框 -->
-        <div class="mt-5 px-4 py-3 rounded-xl border border-dashed border-hairline bg-paper/70 text-center">
-          <p id="replyPreview" class="text-[12.5px] text-mist font-light leading-relaxed">
-            好喔，週六 10:30 見！🐶
-          </p>
-        </div>
-
-        <!-- 主互動按鈕：複製回覆 -->
-        <button
-          id="copyReplyBtn"
-          type="button"
-          class="mt-4 w-full py-3.5 px-5 rounded-full bg-sage text-paper text-[13.5px] font-normal tracking-[0.08em] transition-all duration-200 hover:bg-sage/90 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
-        >
-          好，週六見・複製回覆
-        </button>
-      </div>
-    </section>
-
   </main>
-
-  <!-- 底部溫和 Toast 提示 -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink/90 text-paper text-[12.5px] tracking-[0.06em] shadow-sm opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap"
-  >
-    提示訊息
-  </div>
 
   <script>
     (function () {
-      // ==========================================
-      // 共用 Toast 提示函式
-      // ==========================================
-      const toastEl = document.getElementById('toast');
-      let toastTimer = null;
-
-      function showToast(message) {
-        if (!toastEl) return;
-        toastEl.textContent = message;
-        toastEl.classList.remove('opacity-0', 'translate-y-2');
-        toastEl.classList.add('opacity-100', 'translate-y-0');
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove('opacity-100', 'translate-y-0');
-          toastEl.classList.add('opacity-0', 'translate-y-2');
-        }, 2600);
-      }
-
-      // 1. 加入行事曆：改為直接連結到靜態 trip.ics（見頁首按鈕），不需 JS
-
       // ==========================================
       // 2. HANA 專屬點名小彩蛋
       // ==========================================
@@ -492,104 +407,6 @@
           const isOpen = tipsContent.classList.toggle('is-open');
           tipsToggleBtn.setAttribute('aria-expanded', String(isOpen));
           tipsChevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-        });
-      }
-
-      // ==========================================
-      // 4. 車上模式點選 ＋ 一鍵複製回覆到 LINE
-      // ==========================================
-      const modePills = document.querySelectorAll('.mode-pill');
-      const replyPreview = document.getElementById('replyPreview');
-      const copyReplyBtn = document.getElementById('copyReplyBtn');
-
-      const replyMap = {
-        none: '好喔，週六 10:30 見！🐶',
-        chat: '好喔，週六 10:30 見！車上隨意聊聊 🐶',
-        music: '好喔，週六 10:30 見！車上想聽歌放空 🎵🐶',
-        nap: '好喔，週六 10:30 見！車上先讓我瞇一下補眠喔 😴🐶'
-      };
-
-      let selectedMode = 'none';
-      let copyResetTimer = null;
-
-      function updateModeUI() {
-        modePills.forEach((btn) => {
-          const isSelected = btn.dataset.mode === selectedMode;
-          btn.setAttribute('aria-pressed', String(isSelected));
-
-          if (isSelected) {
-            btn.classList.remove('bg-paper', 'text-ink/85', 'border-hairline');
-            btn.classList.add('bg-sage', 'text-paper', 'border-sage');
-          } else {
-            btn.classList.remove('bg-sage', 'text-paper', 'border-sage');
-            btn.classList.add('bg-paper', 'text-ink/85', 'border-hairline');
-          }
-        });
-
-        if (replyPreview) {
-          replyPreview.textContent = replyMap[selectedMode];
-        }
-      }
-
-      modePills.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const mode = btn.dataset.mode;
-          selectedMode = selectedMode === mode ? 'none' : mode;
-          updateModeUI();
-        });
-      });
-
-      // 剪貼簿複製（優先使用 Clipboard API，並具備 iframe 安全備援）
-      function copyTextToClipboard(text) {
-        return new Promise((resolve, reject) => {
-          const fallbackCopy = () => {
-            try {
-              const textarea = document.createElement('textarea');
-              textarea.value = text;
-              textarea.setAttribute('readonly', '');
-              textarea.style.position = 'fixed';
-              textarea.style.left = '-9999px';
-              textarea.style.top = '0';
-              document.body.appendChild(textarea);
-              textarea.focus();
-              textarea.select();
-              const ok = document.execCommand('copy');
-              document.body.removeChild(textarea);
-              ok ? resolve() : reject(new Error('execCommand failed'));
-            } catch (e) {
-              reject(e);
-            }
-          };
-
-          if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(resolve).catch(fallbackCopy);
-          } else {
-            fallbackCopy();
-          }
-        });
-      }
-
-      if (copyReplyBtn) {
-        copyReplyBtn.addEventListener('click', () => {
-          const textToCopy = replyMap[selectedMode];
-
-          copyTextToClipboard(textToCopy)
-            .then(() => {
-              copyReplyBtn.textContent = '已複製回覆，回 LINE 貼上就可以囉 ✓';
-              copyReplyBtn.classList.remove('bg-sage');
-              copyReplyBtn.classList.add('bg-olive');
-              showToast('已複製回覆，回 LINE 直接貼上就好');
-
-              clearTimeout(copyResetTimer);
-              copyResetTimer = setTimeout(() => {
-                copyReplyBtn.textContent = '好，週六見・複製回覆';
-                copyReplyBtn.classList.remove('bg-olive');
-                copyReplyBtn.classList.add('bg-sage');
-              }, 3500);
-            })
-            .catch(() => {
-              showToast('複製失敗，請手動長按上方文字複製');
-            });
         });
       }
     })();
