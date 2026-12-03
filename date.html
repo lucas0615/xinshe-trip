@@ -21,32 +21,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- 日系無印 / Kinfolk 雜誌風格色票與字體設定 -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#FAF8F4',      // 溫暖米白紙感底色
-            card: '#FFFFFF',       // 純白卡片底
-            cardWarm: '#F4F1EA',   // 微暖白卡片底
-            ink: '#3A3835',        // 溫潤炭灰主文字
-            mist: '#7D766D',       // 暖灰次要文字
-            sage: '#6F8272',       // 淡鼠尾草綠主色
-            olive: '#8A9683',      // 柔霧橄欖綠點綴
-            hairline: '#E6E1D8',   // 細緻柔和邊框
-          },
-          fontFamily: {
-            serif: ['"Noto Serif TC"', 'serif'],
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <!--
+    Tailwind 樣式：已預先產生成靜態 styles.css（只含本頁用到的 class），不再載入 CDN，開啟更快。
+    注意：之後若新增「本頁沒用過」的 Tailwind class，需要重新產生 styles.css 才會生效。
+    色票：paper #FAF8F4｜card #FFFFFF｜cardWarm #F4F1EA｜ink #3A3835｜mist #7D766D｜sage #6F8272｜olive #8A9683｜hairline #E6E1D8
+  -->
+  <link rel="stylesheet" href="styles.css" />
 
   <style>
     /* 全域基礎排版與微紙紋質感 */
@@ -556,13 +536,24 @@
             else if (min <= 19) tipJacket.textContent = `山上白天約 ${min}–${max}°C，早晚偏涼，記得帶件外套。`;
             else tipJacket.textContent = `山上白天約 ${min}–${max}°C，天氣舒服，帶件薄外套備著就好。`;
           }
-          if (rain != null && rain >= 40 && tipJacket) {
-            const jacketLi = tipJacket.closest('li');
-            const rainLi = jacketLi.cloneNode(true);
-            rainLi.classList.remove('pt-2');
-            rainLi.querySelector('span:last-child').removeAttribute('id');
-            rainLi.querySelector('span:last-child').textContent = `降雨機率約 ${rain}%，記得帶把傘，HANA 的推車也可以準備防雨罩☂️`;
-            jacketLi.after(rainLi);
+          // 依天氣在外套那條後面加提醒（複製同樣樣式的一條）
+          let lastTip = tipJacket ? tipJacket.closest('li') : null;
+          function addTip(text) {
+            if (!lastTip) return;
+            const li = lastTip.cloneNode(true);
+            li.classList.remove('pt-2');
+            const span = li.querySelector('span:last-child');
+            span.removeAttribute('id');
+            span.textContent = text;
+            lastTip.after(li);
+            lastTip = li;
+          }
+
+          const code = h.weather_code[middayIdx >= 0 ? middayIdx : idx[0]];
+          if (rain != null && rain >= 40) {
+            addTip(`降雨機率約 ${rain}%，記得帶把傘，HANA 的推車也可以準備防雨罩☂️`);
+          } else if (code <= 2 && max >= 22) {
+            addTip('太陽滿大的，帽子或防曬可以帶著🧢');
           }
         } catch (e) {
           // 抓不到天氣就維持原本文字，不影響頁面
