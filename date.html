@@ -102,6 +102,22 @@
     .accordion-inner {
       overflow: hidden;
     }
+
+    /* 當天時間軸：目前所在站點的圓點柔和呼吸光暈 */
+    @keyframes dotPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(111, 130, 114, 0.45); }
+      70%  { box-shadow: 0 0 0 7px rgba(111, 130, 114, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(111, 130, 114, 0); }
+    }
+    .tl-dot.is-now {
+      animation: dotPulse 2s ease-out infinite;
+    }
+    .tl-item {
+      transition: opacity 400ms ease;
+    }
+    .tl-item.is-past {
+      opacity: 0.5;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-paper text-ink selection:bg-sage/15 selection:text-ink">
@@ -139,6 +155,12 @@
           <span>加入行事曆</span>
         </a>
       </div>
+
+      <!-- 倒數／當天狀態 ＋ 新社天氣（由下方 JS 自動更新） -->
+      <div class="mt-5 space-y-1.5">
+        <p id="countdown" class="text-[12.5px] text-sage font-light tracking-[0.08em] tabular-nums" aria-live="polite"></p>
+        <p id="weather" class="hidden text-[12px] text-mist font-light tracking-[0.04em] tabular-nums"></p>
+      </div>
     </header>
 
     <!-- 2. 極簡時間軸行程 Itinerary -->
@@ -146,12 +168,12 @@
       <ol class="relative space-y-9">
 
         <!-- 10:30 大雅出發 -->
-        <li class="relative flex items-start gap-4">
+        <li class="tl-item relative flex items-start gap-4" data-start="2026-12-05T10:30:00+08:00" data-end="2026-12-05T11:30:00+08:00" data-name="大雅出發">
           <div class="w-12 flex-shrink-0 pt-[1px]">
             <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums">10:30</time>
           </div>
           <div class="relative flex flex-col items-center self-stretch" aria-hidden="true">
-            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+            <span class="tl-dot w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
             <span class="w-[1px] bg-hairline flex-1 mt-2 -mb-9"></span>
           </div>
           <div class="flex-1">
@@ -165,12 +187,12 @@
         </li>
 
         <!-- 11:30 山水啡庭園餐廳 -->
-        <li class="relative flex items-start gap-4">
+        <li class="tl-item relative flex items-start gap-4" data-start="2026-12-05T11:30:00+08:00" data-end="2026-12-05T13:30:00+08:00" data-name="山水啡庭園餐廳">
           <div class="w-12 flex-shrink-0 pt-[1px]">
             <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums">11:30</time>
           </div>
           <div class="relative flex flex-col items-center self-stretch" aria-hidden="true">
-            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+            <span class="tl-dot w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
             <span class="w-[1px] bg-hairline flex-1 mt-2 -mb-9"></span>
           </div>
           <div class="flex-1">
@@ -198,12 +220,12 @@
         </li>
 
         <!-- 13:30 薰衣草森林 台中新社店 -->
-        <li class="relative flex items-start gap-4">
+        <li class="tl-item relative flex items-start gap-4" data-start="2026-12-05T13:30:00+08:00" data-end="2026-12-05T16:00:00+08:00" data-name="薰衣草森林">
           <div class="w-12 flex-shrink-0 pt-[1px]">
             <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums">13:30</time>
           </div>
           <div class="relative flex flex-col items-center self-stretch" aria-hidden="true">
-            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+            <span class="tl-dot w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
             <span class="w-[1px] bg-hairline flex-1 mt-2 -mb-9"></span>
           </div>
           <div class="flex-1">
@@ -231,7 +253,7 @@
         </li>
 
         <!-- 16:00 – 17:00 慢慢下山回家 -->
-        <li class="relative flex items-start gap-4">
+        <li class="tl-item relative flex items-start gap-4" data-start="2026-12-05T16:00:00+08:00" data-end="2026-12-05T17:00:00+08:00" data-name="慢慢下山回家">
           <div class="w-12 flex-shrink-0 pt-[1px]">
             <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums leading-tight block">
               16:00
@@ -239,7 +261,7 @@
             </time>
           </div>
           <div class="relative flex flex-col items-center" aria-hidden="true">
-            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+            <span class="tl-dot w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
           </div>
           <div class="flex-1">
             <h2 class="font-serif text-[16px] font-medium text-ink tracking-[0.06em]">
@@ -312,7 +334,7 @@
             <ul class="px-5 pb-5 pt-1 space-y-3 text-[13px] text-mist leading-[1.85] font-light border-t border-hairline/70">
               <li class="flex items-start gap-2.5 pt-2">
                 <span class="w-1 h-1 rounded-full bg-sage mt-[10px] flex-shrink-0" aria-hidden="true"></span>
-                <span>新社午後山區風偏涼，記得帶件保暖外套。</span>
+                <span id="tipJacket">新社午後山區風偏涼，記得帶件保暖外套。</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="w-1 h-1 rounded-full bg-sage mt-[10px] flex-shrink-0" aria-hidden="true"></span>
@@ -416,6 +438,138 @@
           tipsChevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
         });
       }
+
+      // ==========================================
+      // 4. 倒數 ＋ 當天「現在在這裡」時間軸
+      // ==========================================
+      const TRIP_START = Date.parse('2026-12-05T10:30:00+08:00');
+      const TRIP_END = Date.parse('2026-12-05T17:00:00+08:00');
+      const countdownEl = document.getElementById('countdown');
+      const tlItems = Array.from(document.querySelectorAll('.tl-item'));
+
+      // 測試用：網址加 ?now=2026-12-05T12:00 可模擬當天任一時間（以台灣時間解讀）
+      const nowParam = new URLSearchParams(location.search).get('now');
+      const nowOffset = nowParam ? Date.parse(nowParam + (/[+Z]/.test(nowParam.slice(10)) ? '' : '+08:00')) - Date.now() : 0;
+      const getNow = () => Date.now() + (isNaN(nowOffset) ? 0 : nowOffset);
+
+      function updateTimeline() {
+        const now = getNow();
+        let text;
+
+        if (now < TRIP_START) {
+          const diff = TRIP_START - now;
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff % 86400000) / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          if (days >= 1) text = `距離出發還有 ${days} 天 ${hours} 小時`;
+          else if (hours >= 1) text = `距離出發還有 ${hours} 小時 ${mins} 分`;
+          else text = `再 ${Math.max(mins, 1)} 分鐘就出發囉，慢慢來不用趕`;
+        } else if (now < TRIP_END) {
+          const current = tlItems.find((li) => now >= Date.parse(li.dataset.start) && now < Date.parse(li.dataset.end));
+          text = current ? `今天見 🌳 現在：${current.dataset.name}` : '今天見 🌳';
+        } else {
+          text = '謝謝妳今天一起來 🌳';
+        }
+        if (countdownEl) countdownEl.textContent = text;
+
+        // 只在行程進行中標示目前站點、淡化已經過的站點
+        const during = now >= TRIP_START && now < TRIP_END;
+        tlItems.forEach((li) => {
+          const start = Date.parse(li.dataset.start);
+          const end = Date.parse(li.dataset.end);
+          const isNow = during && now >= start && now < end;
+          const isPast = during && now >= end;
+          li.classList.toggle('is-past', isPast);
+          li.querySelector('.tl-dot')?.classList.toggle('is-now', isNow);
+
+          const h2 = li.querySelector('h2');
+          const badge = h2?.querySelector('.now-badge');
+          if (isNow && h2 && !badge) {
+            const b = document.createElement('span');
+            b.className = 'now-badge ml-2 align-middle inline-block px-2 py-[1px] rounded-full bg-sage/10 text-sage text-[10.5px] font-sans font-normal tracking-[0.08em]';
+            b.textContent = '現在';
+            h2.appendChild(b);
+          } else if (!isNow && badge) {
+            badge.remove();
+          }
+        });
+      }
+
+      updateTimeline();
+      setInterval(updateTimeline, 30000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateTimeline();
+      });
+
+      // ==========================================
+      // 5. 週六新社天氣（Open-Meteo 免費預報，免金鑰）
+      // ==========================================
+      const weatherEl = document.getElementById('weather');
+      const tipJacket = document.getElementById('tipJacket');
+
+      function describeWeather(code) {
+        if (code === 0) return ['☀️', '晴'];
+        if (code <= 2) return ['🌤️', '晴時多雲'];
+        if (code === 3) return ['☁️', '陰'];
+        if (code === 45 || code === 48) return ['🌫️', '有霧'];
+        if (code >= 51 && code <= 57) return ['🌦️', '毛毛雨'];
+        if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return ['🌧️', '有雨'];
+        if (code >= 95) return ['⛈️', '雷雨'];
+        return ['🌤️', '多雲'];
+      }
+
+      async function loadWeather() {
+        if (!weatherEl || getNow() >= TRIP_END) return;
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=24.23&longitude=120.82'
+          + '&hourly=temperature_2m,precipitation_probability,weather_code'
+          + '&timezone=Asia%2FTaipei&start_date=2026-12-05&end_date=2026-12-05';
+        try {
+          const controller = new AbortController();
+          setTimeout(() => controller.abort(), 8000);
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) return;
+          const data = await res.json();
+          const h = data.hourly;
+          if (!h || !h.time) return;
+
+          // 只看行程時段 10:00–17:00
+          const idx = h.time
+            .map((t, i) => ({ hour: Number(t.slice(11, 13)), i }))
+            .filter(({ hour }) => hour >= 10 && hour <= 17)
+            .map(({ i }) => i);
+          const temps = idx.map((i) => h.temperature_2m[i]).filter((v) => v != null);
+          if (!temps.length) return;
+
+          const min = Math.round(Math.min(...temps));
+          const max = Math.round(Math.max(...temps));
+          const rains = idx.map((i) => h.precipitation_probability[i]).filter((v) => v != null);
+          const rain = rains.length ? Math.max(...rains) : null;
+          const middayIdx = h.time.findIndex((t) => t.endsWith('13:00'));
+          const [icon, label] = describeWeather(h.weather_code[middayIdx >= 0 ? middayIdx : idx[0]]);
+
+          weatherEl.textContent = `${icon} 週六新社 ${min}–${max}°C · ${label}` + (rain != null ? ` · 降雨 ${rain}%` : '');
+          weatherEl.classList.remove('hidden');
+
+          // 依預報調整「溫馨小提醒」
+          if (tipJacket) {
+            if (min <= 15) tipJacket.textContent = `山上下午最低約 ${min}°C，偏冷，保暖外套一定要帶喔。`;
+            else if (min <= 19) tipJacket.textContent = `山上白天約 ${min}–${max}°C，早晚偏涼，記得帶件外套。`;
+            else tipJacket.textContent = `山上白天約 ${min}–${max}°C，天氣舒服，帶件薄外套備著就好。`;
+          }
+          if (rain != null && rain >= 40 && tipJacket) {
+            const jacketLi = tipJacket.closest('li');
+            const rainLi = jacketLi.cloneNode(true);
+            rainLi.classList.remove('pt-2');
+            rainLi.querySelector('span:last-child').removeAttribute('id');
+            rainLi.querySelector('span:last-child').textContent = `降雨機率約 ${rain}%，記得帶把傘，HANA 的推車也可以準備防雨罩☂️`;
+            jacketLi.after(rainLi);
+          }
+        } catch (e) {
+          // 抓不到天氣就維持原本文字，不影響頁面
+        }
+      }
+
+      loadWeather();
     })();
   </script>
 </body>
