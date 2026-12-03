@@ -501,7 +501,7 @@
       async function loadWeather() {
         if (!weatherEl || getNow() >= TRIP_END) return;
         const url = 'https://api.open-meteo.com/v1/forecast?latitude=24.23&longitude=120.82'
-          + '&hourly=temperature_2m,precipitation_probability,weather_code'
+          + '&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code'
           + '&timezone=Asia%2FTaipei&start_date=2026-12-05&end_date=2026-12-05';
         try {
           const controller = new AbortController();
@@ -530,11 +530,17 @@
           weatherEl.textContent = `${icon} 週六新社 ${min}–${max}°C · ${label}` + (rain != null ? ` · 降雨 ${rain}%` : '');
           weatherEl.classList.remove('hidden');
 
-          // 依預報調整「溫馨小提醒」
+          // 依預報調整「溫馨小提醒」：她怕冷，看的是傍晚下山前（15–17 點）的「體感溫度」，一律建議保暖外套
           if (tipJacket) {
-            if (min <= 15) tipJacket.textContent = `山上下午最低約 ${min}°C，偏冷，保暖外套一定要帶喔。`;
-            else if (min <= 19) tipJacket.textContent = `山上白天約 ${min}–${max}°C，早晚偏涼，記得帶件外套。`;
-            else tipJacket.textContent = `山上白天約 ${min}–${max}°C，天氣舒服，帶件薄外套備著就好。`;
+            const lateFeels = h.time
+              .map((t, i) => ({ hour: Number(t.slice(11, 13)), v: h.apparent_temperature?.[i] }))
+              .filter(({ hour, v }) => hour >= 15 && hour <= 17 && v != null)
+              .map(({ v }) => v);
+            const feel = lateFeels.length ? Math.round(Math.min(...lateFeels)) : min;
+
+            if (feel <= 15) tipJacket.textContent = `傍晚山上體感只剩約 ${feel}°C，會冷！厚外套一定要帶，圍巾也可以帶著🧣`;
+            else if (feel <= 20) tipJacket.textContent = `白天約 ${min}–${max}°C，但傍晚體感會降到 ${feel}°C 左右，保暖外套記得帶喔。`;
+            else tipJacket.textContent = `白天約 ${min}–${max}°C 不算冷，不過山上有風、傍晚會轉涼，還是帶件保暖外套比較安心。`;
           }
           // 依天氣在外套那條後面加提醒（複製同樣樣式的一條）
           let lastTip = tipJacket ? tipJacket.closest('li') : null;
