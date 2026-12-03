@@ -122,14 +122,15 @@
           2026.12.05 (Sat) · 10:30 – 17:00
         </span>
 
-        <button
+        <!-- 直接連到靜態 .ics：iOS Safari 會跳出「加入行事曆」；openExternalBrowser=1 讓 LINE 內建瀏覽器改用 Safari 開啟 -->
+        <a
           id="calendarBtn"
-          type="button"
+          href="https://lucas0615.github.io/xinshe-trip/trip.ics?openExternalBrowser=1"
           class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-card border border-hairline text-[12px] text-sage tracking-[0.06em] transition-all duration-200 hover:border-sage/60 hover:bg-sage/5 active:scale-[0.98]"
         >
           <span aria-hidden="true">📅</span>
           <span>加入行事曆</span>
-        </button>
+        </a>
       </div>
     </header>
 
@@ -411,51 +412,7 @@
         }, 2600);
       }
 
-      // ==========================================
-      // 1. 一鍵加入行事曆 (.ics 下載)
-      // ==========================================
-      const calendarBtn = document.getElementById('calendarBtn');
-
-      function downloadCalendarIcs() {
-        try {
-          // 2026/12/05 10:30–17:00 Asia/Taipei (UTC+8) -> 轉換為標準 UTC 時間格式以相容所有手機行事曆
-          const icsLines = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Xinshe Slow Trip//ZH-TW',
-            'CALSCALE:GREGORIAN',
-            'METHOD:PUBLISH',
-            'BEGIN:VEVENT',
-            'UID:xinshe-trip-20261205@slowtrip',
-            'DTSTAMP:20261203T060000Z',
-            'DTSTART:20261205T023000Z',
-            'DTEND:20261205T090000Z',
-            'SUMMARY:週末新社・森林漫步🌳',
-            'LOCATION:台中新社・山水啡庭園餐廳 ＆ 薰衣草森林',
-            'DESCRIPTION:10:30 大雅出發\\n11:30 山水啡庭園餐廳（午餐約 90 分鐘）\\n13:30 薰衣草森林 台中新社店（散步放空）\\n16:00-17:00 慢慢下山回大雅',
-            'END:VEVENT',
-            'END:VCALENDAR'
-          ].join('\r\n');
-
-          const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.setAttribute('download', '20261205-xinshe-trip.ics');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-          showToast('已下載行事曆檔案');
-        } catch (err) {
-          showToast('行事曆下載失敗，請稍後再試');
-        }
-      }
-
-      if (calendarBtn) {
-        calendarBtn.addEventListener('click', downloadCalendarIcs);
-      }
+      // 1. 加入行事曆：改為直接連結到靜態 trip.ics（見頁首按鈕），不需 JS
 
       // ==========================================
       // 2. HANA 專屬點名小彩蛋
