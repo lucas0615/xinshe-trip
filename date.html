@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>週末新社・森林漫步🌳｜2026.12.05</title>
+  <meta name="description" content="For 若涵 &amp; HANA｜找個離山近一點的地方，吃頓飯、隨意走走放空~~" />
+  <meta property="og:title" content="週末新社・森林漫步🌳｜2026.12.05" />
+  <meta property="og:description" content="For 若涵 &amp; HANA｜找個離山近一點的地方，吃頓飯、隨意走走放空~~" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts：Noto Serif TC（標題與時間）搭配 Noto Sans TC（內文與按鈕） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 日系無印 / Kinfolk 雜誌風格色票與字體設定 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F4',      // 溫暖米白紙感底色
+            card: '#FFFFFF',       // 純白卡片底
+            cardWarm: '#F4F1EA',   // 微暖白卡片底
+            ink: '#3A3835',        // 溫潤炭灰主文字
+            mist: '#7D766D',       // 暖灰次要文字
+            sage: '#6F8272',       // 淡鼠尾草綠主色
+            olive: '#8A9683',      // 柔霧橄欖綠點綴
+            hairline: '#E6E1D8',   // 細緻柔和邊框
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 全域基礎排版與微紙紋質感 */
+    html {
+      background-color: #FAF8F4;
+      color: #3A3835;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      overflow-x: hidden;
+      /* 極細微紙質肌理 */
+      background-image: radial-gradient(rgba(125, 118, 109, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    /* HANA 腳印漂浮淡出動畫 */
+    @keyframes pawFloat {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.75) rotate(var(--rot, 0deg));
+      }
+      25% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx, 0px), var(--ty, -44px)) scale(1.08) rotate(var(--rot-end, 12deg));
+      }
+    }
+
+    .paw-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: pawFloat 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 收合抽屜平滑過渡 */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 320ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .accordion-content.is-open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink selection:bg-sage/15 selection:text-ink">
+
+  <!-- 單欄置中版面（手機直式優先，最大寬度 440px） -->
+  <main class="w-full max-w-[440px] mx-auto px-6 pt-12 pb-20">
+
+    <!-- 1. 頁首 Header -->
+    <header class="text-center pb-9 border-b border-hairline">
+      <p class="text-[12px] font-light tracking-[0.26em] text-sage">
+        For 若涵 &amp; HANA
+      </p>
+
+      <h1 class="font-serif text-[24px] sm:text-[26px] font-medium text-ink tracking-[0.1em] mt-4 leading-snug">
+        週末新社・森林漫步🌳
+      </h1>
+
+      <p class="text-[13.5px] font-light text-mist leading-[1.85] mt-3.5">
+        找個離山近一點的地方，吃頓飯、隨意走走放空~~
+      </p>
+
+      <!-- 日期膠囊列 ＋ 加入行事曆按鈕 -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-cardWarm border border-hairline text-[12px] text-ink/85 tracking-[0.06em] tabular-nums">
+          2026.12.05 (Sat) · 10:30 – 17:00
+        </span>
+
+        <button
+          id="calendarBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-card border border-hairline text-[12px] text-sage tracking-[0.06em] transition-all duration-200 hover:border-sage/60 hover:bg-sage/5 active:scale-[0.98]"
+        >
+          <span aria-hidden="true">📅</span>
+          <span>加入行事曆</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. 極簡時間軸行程 Itinerary -->
+    <section aria-label="週六行程時間軸" class="py-10 border-b border-hairline">
+      <ol class="relative space-y-9">
+
+        <!-- 10:30 大雅出發 -->
+        <li class="relative flex items-start gap-4">
+          <div class="w-12 flex-shrink-0 pt-[1px]">
+            <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums">10:30</time>
+          </div>
+          <div class="relative flex flex-col items-center self-stretch" aria-hidden="true">
+            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+            <span class="w-[1px] bg-hairline flex-1 mt-2 -mb-9"></span>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-serif text-[16px] font-medium text-ink tracking-[0.06em]">
+              大雅出發
+            </h2>
+            <p class="text-[13.5px] text-mist leading-[1.85] font-light mt-2">
+              去接妳跟 HANA，慢慢準備好再下樓就好，不用趕。
+            </p>
+          </div>
+        </li>
+
+        <!-- 11:30 山水啡庭園餐廳 -->
+        <li class="relative flex items-start gap-4">
+          <div class="w-12 flex-shrink-0 pt-[1px]">
+            <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums">11:30</time>
+          </div>
+          <div class="relative flex flex-col items-center self-stretch" aria-hidden="true">
+            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+            <span class="w-[1px] bg-hairline flex-1 mt-2 -mb-9"></span>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-serif text-[16px] font-medium text-ink tracking-[0.06em]">
+              山水啡庭園餐廳
+            </h2>
+            <p class="text-[13.5px] text-mist leading-[1.85] font-light mt-2">
+              先吃午餐配咖啡，在一樓室內舒服吹暖氣歇腳（用餐約 90 分鐘）。
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-2.5">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%B0%B4%E5%95%A1%E5%BA%AD%E5%9C%92%E9%A4%90%E5%BB%B3+%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%96%B0%E7%A4%BE%E5%8D%80%E5%8D%94%E4%B8%AD%E8%A1%976-3%E8%99%9F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-card border border-hairline text-sage text-[11.5px] tracking-[0.06em] transition-colors duration-200 hover:border-sage/60 hover:bg-sage/5"
+              >
+                <span aria-hidden="true">📍</span>
+                <span>Google 地圖</span>
+              </a>
+              <span class="text-[11.5px] text-mist/80 font-light">
+                台中市新社區協中街 6-3 號
+              </span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 13:30 薰衣草森林 台中新社店 -->
+        <li class="relative flex items-start gap-4">
+          <div class="w-12 flex-shrink-0 pt-[1px]">
+            <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums">13:30</time>
+          </div>
+          <div class="relative flex flex-col items-center self-stretch" aria-hidden="true">
+            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+            <span class="w-[1px] bg-hairline flex-1 mt-2 -mb-9"></span>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-serif text-[16px] font-medium text-ink tracking-[0.06em]">
+              薰衣草森林 台中新社店
+            </h2>
+            <p class="text-[13.5px] text-mist leading-[1.85] font-light mt-2">
+              在平緩花園區推車散步、逛香氛小店，喝杯熱飲隨意放空。
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-2.5">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=%E8%96%B0%E8%A1%A3%E8%8D%89%E6%A3%AE%E6%9E%97+%E5%8F%B0%E4%B8%AD%E6%96%B0%E7%A4%BE%E5%BA%97"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-card border border-hairline text-sage text-[11.5px] tracking-[0.06em] transition-colors duration-200 hover:border-sage/60 hover:bg-sage/5"
+              >
+                <span aria-hidden="true">📍</span>
+                <span>Google 地圖</span>
+              </a>
+              <span class="text-[11.5px] text-mist/80 font-light">
+                台中市新社區中興街 20 號
+              </span>
+            </div>
+          </div>
+        </li>
+
+        <!-- 16:00 – 17:00 慢慢下山回家 -->
+        <li class="relative flex items-start gap-4">
+          <div class="w-12 flex-shrink-0 pt-[1px]">
+            <time class="font-serif text-[14px] font-medium tracking-[0.06em] text-sage tabular-nums leading-tight block">
+              16:00
+              <span class="block text-[11px] font-normal text-mist/80 mt-0.5">– 17:00</span>
+            </time>
+          </div>
+          <div class="relative flex flex-col items-center" aria-hidden="true">
+            <span class="w-[6px] h-[6px] rounded-full bg-sage mt-[7px] flex-shrink-0"></span>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-serif text-[16px] font-medium text-ink tracking-[0.06em]">
+              慢慢下山回家
+            </h2>
+            <p class="text-[13.5px] text-mist leading-[1.85] font-light mt-2">
+              趁天黑前開下山送妳跟 HANA 回大雅，晚上早點休息，或想跟我待久一點也行😏~
+            </p>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- 3. HANA 專屬小彩蛋區 -->
+    <section aria-label="HANA 專屬小彩蛋" class="pt-9">
+      <div class="relative bg-cardWarm border border-hairline rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+        <div class="relative inline-flex">
+          <button
+            id="hanaBtn"
+            type="button"
+            class="relative z-10 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-card border border-hairline text-[13px] text-ink tracking-[0.06em] transition-all duration-200 hover:border-sage/60 hover:text-sage active:scale-[0.97]"
+          >
+            <span aria-hidden="true">🐾</span>
+            <span>幫 HANA 點名</span>
+          </button>
+          <!-- 漂浮腳印動畫容器 -->
+          <div id="pawContainer" class="absolute inset-0 pointer-events-none overflow-visible" aria-hidden="true"></div>
+        </div>
+
+        <p
+          id="hanaStatus"
+          class="text-[13px] text-mist font-light leading-relaxed sm:text-right transition-opacity duration-200"
+        >
+          HANA 推車待命中
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 收合式「出發小叮嚀」 -->
+    <section aria-label="出發前的小提醒" class="pt-4">
+      <div class="bg-card border border-hairline rounded-2xl overflow-hidden">
+        <button
+          id="tipsToggleBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="tipsContent"
+          class="w-full px-5 py-4 flex items-center justify-between text-left transition-colors duration-200 hover:bg-cardWarm/40"
+        >
+          <span class="font-serif text-[14.5px] font-medium text-ink tracking-[0.08em]">
+            溫馨小提醒☀️
+          </span>
+          <svg
+            id="tipsChevron"
+            class="w-4 h-4 text-mist transition-transform duration-300"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="tipsContent" class="accordion-content">
+          <div class="accordion-inner">
+            <ul class="px-5 pb-5 pt-1 space-y-3 text-[13px] text-mist leading-[1.85] font-light border-t border-hairline/70">
+              <li class="flex items-start gap-2.5 pt-2">
+                <span class="w-1 h-1 rounded-full bg-sage mt-[10px] flex-shrink-0" aria-hidden="true"></span>
+                <span>新社午後山區風偏涼，記得帶件保暖外套。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1 h-1 rounded-full bg-sage mt-[10px] flex-shrink-0" aria-hidden="true"></span>
+                <span>租車規定毛小孩在車上要待在推車座艙或外出包裡，再麻煩幫 HANA 準備一下。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1 h-1 rounded-full bg-sage mt-[10px] flex-shrink-0" aria-hidden="true"></span>
+                <span>行程都很彈性，走累了隨時可以休息或提早下山~</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 車上模式點選 ＋ 一鍵複製回覆到 LINE -->
+    <section aria-label="週六車上模式與回覆" class="pt-9">
+      <div class="bg-card border border-hairline rounded-2xl px-5 py-6">
+        <div class="text-center">
+          <h2 class="font-serif text-[16px] font-medium text-ink tracking-[0.08em]">
+            週六車上模式
+          </h2>
+          <p class="text-[12.5px] text-mist font-light mt-1.5">
+            想放空閉眼休息也完全 OK
+          </p>
+        </div>
+
+        <!-- 三顆單選（可取消）極簡圓角標籤 -->
+        <div class="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="選擇車上模式">
+          <button
+            type="button"
+            data-mode="chat"
+            aria-pressed="false"
+            class="mode-pill px-3.5 py-2 rounded-full border border-hairline bg-paper text-[12.5px] text-ink/85 tracking-[0.04em] transition-all duration-200 hover:border-sage/60"
+          >
+            💬 隨意聊聊
+          </button>
+          <button
+            type="button"
+            data-mode="music"
+            aria-pressed="false"
+            class="mode-pill px-3.5 py-2 rounded-full border border-hairline bg-paper text-[12.5px] text-ink/85 tracking-[0.04em] transition-all duration-200 hover:border-sage/60"
+          >
+            🎵 聽歌放空
+          </button>
+          <button
+            type="button"
+            data-mode="nap"
+            aria-pressed="false"
+            class="mode-pill px-3.5 py-2 rounded-full border border-hairline bg-paper text-[12.5px] text-ink/85 tracking-[0.04em] transition-all duration-200 hover:border-sage/60"
+          >
+            😴 上車補眠也 OK
+          </button>
+        </div>
+
+        <!-- 即時回覆預覽框 -->
+        <div class="mt-5 px-4 py-3 rounded-xl border border-dashed border-hairline bg-paper/70 text-center">
+          <p id="replyPreview" class="text-[12.5px] text-mist font-light leading-relaxed">
+            好喔，週六 10:30 見！🐶
+          </p>
+        </div>
+
+        <!-- 主互動按鈕：複製回覆 -->
+        <button
+          id="copyReplyBtn"
+          type="button"
+          class="mt-4 w-full py-3.5 px-5 rounded-full bg-sage text-paper text-[13.5px] font-normal tracking-[0.08em] transition-all duration-200 hover:bg-sage/90 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
+        >
+          好，週六見・複製回覆
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部溫和 Toast 提示 -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink/90 text-paper text-[12.5px] tracking-[0.06em] shadow-sm opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap"
+  >
+    提示訊息
+  </div>
+
+  <script>
+    (function () {
+      // ==========================================
+      // 共用 Toast 提示函式
+      // ==========================================
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+        }, 2600);
+      }
+
+      // ==========================================
+      // 1. 一鍵加入行事曆 (.ics 下載)
+      // ==========================================
+      const calendarBtn = document.getElementById('calendarBtn');
+
+      function downloadCalendarIcs() {
+        try {
+          // 2026/12/05 10:30–17:00 Asia/Taipei (UTC+8) -> 轉換為標準 UTC 時間格式以相容所有手機行事曆
+          const icsLines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Xinshe Slow Trip//ZH-TW',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:xinshe-trip-20261205@slowtrip',
+            'DTSTAMP:20261203T060000Z',
+            'DTSTART:20261205T023000Z',
+            'DTEND:20261205T090000Z',
+            'SUMMARY:週末新社・森林漫步🌳',
+            'LOCATION:台中新社・山水啡庭園餐廳 ＆ 薰衣草森林',
+            'DESCRIPTION:10:30 大雅出發\\n11:30 山水啡庭園餐廳（午餐約 90 分鐘）\\n13:30 薰衣草森林 台中新社店（散步放空）\\n16:00-17:00 慢慢下山回大雅',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', '20261205-xinshe-trip.ics');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          showToast('已下載行事曆檔案');
+        } catch (err) {
+          showToast('行事曆下載失敗，請稍後再試');
+        }
+      }
+
+      if (calendarBtn) {
+        calendarBtn.addEventListener('click', downloadCalendarIcs);
+      }
+
+      // ==========================================
+      // 2. HANA 專屬點名小彩蛋
+      // ==========================================
+      const hanaBtn = document.getElementById('hanaBtn');
+      const hanaStatus = document.getElementById('hanaStatus');
+      const pawContainer = document.getElementById('pawContainer');
+
+      const hanaPhrases = [
+        'HANA 表示：準備好去草皮放風了 🌿',
+        '推車座艙檢查完畢，出發！',
+        '今天也要當最乖的小乘客 🐾',
+        '聽說下午有香香的森林可以逛'
+      ];
+      let hanaIndex = -1;
+
+      function spawnPawPrints() {
+        if (!pawContainer) return;
+        const colors = ['#6F8272', '#8A9683', '#A69580', '#7D766D'];
+        const count = 4;
+
+        for (let i = 0; i < count; i++) {
+          const paw = document.createElement('span');
+          paw.className = 'paw-particle';
+          const startX = 15 + Math.random() * 70; // 百分比
+          const tx = (Math.random() - 0.5) * 46;
+          const ty = -34 - Math.random() * 26;
+          const rot = (Math.random() - 0.5) * 30;
+          const rotEnd = rot + (Math.random() - 0.5) * 24;
+          const color = colors[i % colors.length];
+
+          paw.style.left = startX + '%';
+          paw.style.top = '10%';
+          paw.style.setProperty('--tx', tx + 'px');
+          paw.style.setProperty('--ty', ty + 'px');
+          paw.style.setProperty('--rot', rot + 'deg');
+          paw.style.setProperty('--rot-end', rotEnd + 'deg');
+          paw.style.animationDelay = i * 70 + 'ms';
+
+          // 輕量內嵌 SVG 小腳印
+          paw.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="7" cy="9" r="2.2"/>
+              <circle cx="12" cy="6.5" r="2.2"/>
+              <circle cx="17" cy="9" r="2.2"/>
+              <path d="M12 11.5c-3 0-5.2 2.2-5.2 4.6 0 1.5 1.1 2.4 2.5 2.4 1 0 1.8-.4 2.7-.4s1.7.4 2.7.4c1.4 0 2.5-.9 2.5-2.4 0-2.4-2.2-4.6-5.2-4.6z"/>
+            </svg>
+          `;
+
+          pawContainer.appendChild(paw);
+          setTimeout(() => paw.remove(), 1100);
+        }
+      }
+
+      if (hanaBtn && hanaStatus) {
+        hanaBtn.addEventListener('click', () => {
+          hanaIndex = (hanaIndex + 1) % hanaPhrases.length;
+          hanaStatus.style.opacity = '0';
+          spawnPawPrints();
+
+          setTimeout(() => {
+            hanaStatus.textContent = hanaPhrases[hanaIndex];
+            hanaStatus.style.opacity = '1';
+          }, 150);
+        });
+      }
+
+      // ==========================================
+      // 3. 收合式「出發前的小提醒」
+      // ==========================================
+      const tipsToggleBtn = document.getElementById('tipsToggleBtn');
+      const tipsContent = document.getElementById('tipsContent');
+      const tipsChevron = document.getElementById('tipsChevron');
+
+      if (tipsToggleBtn && tipsContent && tipsChevron) {
+        tipsToggleBtn.addEventListener('click', () => {
+          const isOpen = tipsContent.classList.toggle('is-open');
+          tipsToggleBtn.setAttribute('aria-expanded', String(isOpen));
+          tipsChevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      // ==========================================
+      // 4. 車上模式點選 ＋ 一鍵複製回覆到 LINE
+      // ==========================================
+      const modePills = document.querySelectorAll('.mode-pill');
+      const replyPreview = document.getElementById('replyPreview');
+      const copyReplyBtn = document.getElementById('copyReplyBtn');
+
+      const replyMap = {
+        none: '好喔，週六 10:30 見！🐶',
+        chat: '好喔，週六 10:30 見！車上隨意聊聊 🐶',
+        music: '好喔，週六 10:30 見！車上想聽歌放空 🎵🐶',
+        nap: '好喔，週六 10:30 見！車上先讓我瞇一下補眠喔 😴🐶'
+      };
+
+      let selectedMode = 'none';
+      let copyResetTimer = null;
+
+      function updateModeUI() {
+        modePills.forEach((btn) => {
+          const isSelected = btn.dataset.mode === selectedMode;
+          btn.setAttribute('aria-pressed', String(isSelected));
+
+          if (isSelected) {
+            btn.classList.remove('bg-paper', 'text-ink/85', 'border-hairline');
+            btn.classList.add('bg-sage', 'text-paper', 'border-sage');
+          } else {
+            btn.classList.remove('bg-sage', 'text-paper', 'border-sage');
+            btn.classList.add('bg-paper', 'text-ink/85', 'border-hairline');
+          }
+        });
+
+        if (replyPreview) {
+          replyPreview.textContent = replyMap[selectedMode];
+        }
+      }
+
+      modePills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          selectedMode = selectedMode === mode ? 'none' : mode;
+          updateModeUI();
+        });
+      });
+
+      // 剪貼簿複製（優先使用 Clipboard API，並具備 iframe 安全備援）
+      function copyTextToClipboard(text) {
+        return new Promise((resolve, reject) => {
+          const fallbackCopy = () => {
+            try {
+              const textarea = document.createElement('textarea');
+              textarea.value = text;
+              textarea.setAttribute('readonly', '');
+              textarea.style.position = 'fixed';
+              textarea.style.left = '-9999px';
+              textarea.style.top = '0';
+              document.body.appendChild(textarea);
+              textarea.focus();
+              textarea.select();
+              const ok = document.execCommand('copy');
+              document.body.removeChild(textarea);
+              ok ? resolve() : reject(new Error('execCommand failed'));
+            } catch (e) {
+              reject(e);
+            }
+          };
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(resolve).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+
+      if (copyReplyBtn) {
+        copyReplyBtn.addEventListener('click', () => {
+          const textToCopy = replyMap[selectedMode];
+
+          copyTextToClipboard(textToCopy)
+            .then(() => {
+              copyReplyBtn.textContent = '已複製回覆，回 LINE 貼上就可以囉 ✓';
+              copyReplyBtn.classList.remove('bg-sage');
+              copyReplyBtn.classList.add('bg-olive');
+              showToast('已複製回覆，回 LINE 直接貼上就好');
+
+              clearTimeout(copyResetTimer);
+              copyResetTimer = setTimeout(() => {
+                copyReplyBtn.textContent = '好，週六見・複製回覆';
+                copyReplyBtn.classList.remove('bg-olive');
+                copyReplyBtn.classList.add('bg-sage');
+              }, 3500);
+            })
+            .catch(() => {
+              showToast('複製失敗，請手動長按上方文字複製');
+            });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
